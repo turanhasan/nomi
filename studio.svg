@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+  <!-- YaHaTu Game Studio logosu: yht el yazısı (YaHaTu uygulamasından) + yıldız + yazı -->
+  <rect width="1200" height="760" fill="#1B1C42"/>
+  <defs><linearGradient id="yht-renk" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="860" y2="0">
+            <stop offset="0" stop-color="#FFA94D"/><stop offset=".27" stop-color="#FF8787"/><stop offset=".42" stop-color="#F783AC"/>
+            <stop offset=".62" stop-color="#B197FC"/><stop offset=".8" stop-color="#66D9E8"/><stop offset="1" stop-color="#63E6BE"/>
+          </linearGradient>
+    <linearGradient id="yazi" x1="0" x2="1"><stop offset="0" stop-color="#FFA94D"/><stop offset=".4" stop-color="#F783AC"/><stop offset=".65" stop-color="#B197FC"/><stop offset="1" stop-color="#63E6BE"/></linearGradient>
+    <linearGradient id="pad-renk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66D9E8"/><stop offset="1" stop-color="#63E6BE"/></linearGradient>
+  </defs>
+  <g transform="translate(600 300) scale(.62) translate(-610 -575)">
+    <path d="M205 470V575Q205 675 290 675Q375 675 375 575V470M375 575V800Q375 895 300 895Q232 895 240 838Q252 770 478 700M492 255V700M492 578Q492 470 582 470Q668 470 668 578V632Q668 700 728 700Q770 700 790 660M790 340V630Q790 700 852 700M728 482L866 452" fill="none" stroke="url(#yht-renk)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(1018 362) rotate(-12) scale(.9)"><g>
+          <path fill="url(#pad-renk)" d="M-52 -42H52Q84 -42 90 -6L98 32Q102 60 76 60Q60 60 49 42L39 25H-39L-49 42Q-60 60-76 60Q-102 60-98 32L-90 -6Q-84 -42-52 -42Z"/>
+          <path fill="#1E1B3F" d="M-58 -20h14v14h14v14h-14v14h-14v-14h-14v-14h14z"/>
+          <circle cx="40" cy="-10" r="9" fill="#1E1B3F"/><circle cx="60" cy="8" r="9" fill="#1E1B3F"/>
+        </g></g>
+  </g>
+  <text x="600" y="610" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-weight="900" font-size="92" fill="url(#yazi)">YaHaTu</text>
+  <text x="608" y="675" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-weight="800" font-size="34" letter-spacing="17" fill="#B197FC">GAME STUDIO</text>
+</svg>
