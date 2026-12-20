@@ -95,6 +95,9 @@ svg.i { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.14em; fl
 .tagline { font-size: clamp(22px, 7vw, 34px); font-weight: 700; color: #ffe066; margin-top: 4px; letter-spacing: 1px;
   text-shadow: 0 3px 0 #6a2a00, 0 0 18px rgba(255, 200, 60, 0.6); transform: rotate(-3deg); }
 .home-play { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.lvl-pick { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.lvl-arrow { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(10, 4, 30, 0.6); color: #fff; font: 700 26px/1 Fredoka, system-ui, sans-serif; padding: 0 0 3px; cursor: pointer; }
+.lvl-arrow[disabled] { opacity: 0.25; pointer-events: none; }
 .lvl-label { font-size: 19px; font-weight: 600; opacity: 0.92; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
 .home-nav { display: flex; gap: 12px; margin: 26px 0 calc(var(--sab) + 26px); }
 .navbtn { flex-direction: column; gap: 5px; width: 96px; height: 86px; padding: 8px 4px; font-size: 14px; border-radius: 22px; }
@@ -226,12 +229,30 @@ svg.i { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.14em; fl
 .fact p { font-size: 18px; line-height: 1.45; text-align: center; margin: 0 0 16px; }
 .cosmo-count { text-align: center; opacity: 0.75; margin: -6px 0 10px; font-weight: 600; }
 
-.splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #07031a; transition: opacity 0.5s; z-index: 5; }
-.splash img { width: min(46vw, 210px); animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
-.splash .ld { margin-top: 22px; font-size: 16px; opacity: 0.6; }
 .hand { position: absolute; left: 50%; top: 62%; width: 64px; height: 64px; margin-left: -32px; pointer-events: none; animation: handmove 1.6s ease-in-out infinite; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); }
 @keyframes handmove { 0%, 100% { transform: translate(-50px, 0); } 50% { transform: translate(50px, -20px); } }
 .flash { position: absolute; inset: 0; background: #fff; pointer-events: none; opacity: 0; }
 .adwait { position: absolute; inset: 0; background: rgba(5, 2, 18, 0.8); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; z-index: 9; }
 /* FPS göstergesi (Ayarlar → FPS göster) */
 .fpsm { position: fixed; left: 50%; bottom: calc(var(--sab) + 6px); transform: translateX(-50%); z-index: 99; pointer-events: none; font: 600 13px/1 system-ui, sans-serif; color: #b6ffcf; background: rgba(0, 0, 0, 0.6); padding: 4px 8px; border-radius: 8px; }
+/* ---------- açılış: YaHaTu Game Studio (Kurmalı Kasaba'daki klasik yht animasyonu) ---------- */
+.studio { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #2A1B4A, #0B1F3A); color: #F3F0FF; transition: opacity 0.45s; }
+.studio.out { opacity: 0; pointer-events: none; }
+.studio-mark { width: min(62vw, 300px); height: auto; overflow: visible; animation: studio-pulse 0.5s ease-out 1.84s both; }
+.yht { fill: none; stroke: url(#yht-renk); stroke-width: 64; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: var(--len) calc(var(--len) + 100); stroke-dashoffset: var(--len); opacity: 0;
+  animation: yht-draw var(--t) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--d) forwards; }
+.yht-icon { transform-box: fill-box; transform-origin: center; opacity: 0; animation: yht-icon 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 1.84s both; }
+.studio-name { margin-top: 14px; font-weight: 700; font-size: 44px; letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #FFA94D, #F783AC 40%, #B197FC 65%, #63E6BE); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: rise-in 0.45s ease-out 1.84s both; }
+.studio-sub { margin-top: 2px; font-weight: 700; font-size: 15px; letter-spacing: 0.5em; text-transform: uppercase; color: #B197FC; padding-left: 0.5em;
+  animation: fade 0.45s ease-out 2.08s both; }
+.studio .ld { position: absolute; bottom: calc(var(--sab) + 42px); font-size: 15px; opacity: 0; transition: opacity 0.3s; }
+.studio.loading .ld { opacity: 0.6; }
+.studio.end .studio-mark, .studio.end .yht, .studio.end .yht-icon, .studio.end .studio-name, .studio.end .studio-sub { animation-delay: -10s; }
+@keyframes yht-draw { 0% { opacity: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes yht-icon { 0% { opacity: 0; transform: scale(0) rotate(-40deg); } 60% { transform: scale(1.15) rotate(8deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes studio-pulse { 40% { transform: scale(1.06); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } }
